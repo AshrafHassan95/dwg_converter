@@ -1,0 +1,47 @@
+# --- Project data (never commit drawings or generated output) ---
+input_folder/
+output_folder/
+# Belt and braces: block CAD/PDF files anywhere in the repo
+*.dwg
+*.dxf
+*.dwf
+*.bak
+*.dwl
+*.dwl2
+*.pdf
+# Leftover temp folders from interrupted runs
+dwg2pdf_*/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- Virtual environments ---
+.venv/
+venv/
+env/
+
+# --- Secrets / local config ---
+.env
+.env.*
+*.pem
+*.key
+
+# --- Logs ---
+*.log
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
