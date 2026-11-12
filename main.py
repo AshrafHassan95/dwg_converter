@@ -9,6 +9,7 @@ Security notes
 - Files are size-limited and parsed with ezdxf's recover + audit before rendering.
 """
 import logging
+import multiprocessing
 import os
 import shutil
 import subprocess
@@ -65,7 +66,12 @@ def render_one(dxf_path_str: str, pdf_path_str: str) -> tuple[str, str]:
 
 
 def secure_batch_converter() -> int:
-    base_dir = Path(__file__).resolve().parent
+    # When packaged with PyInstaller, __file__ points to a temp folder, so use
+    # the folder that contains the .exe instead.
+    if getattr(sys, "frozen", False):
+        base_dir = Path(sys.executable).resolve().parent
+    else:
+        base_dir = Path(__file__).resolve().parent
     input_dir = base_dir / "input_folder"
     output_dir = base_dir / "output_folder"
 
@@ -124,4 +130,8 @@ def secure_batch_converter() -> int:
 
 
 if __name__ == "__main__":  # required on Windows for multiprocessing
-    sys.exit(secure_batch_converter())
+    multiprocessing.freeze_support()  # required for PyInstaller + worker processes
+    exit_code = secure_batch_converter()
+    if getattr(sys, "frozen", False):
+        input("\nPress Enter to close this window...")  # keep window open
+    sys.exit(exit_code)
